@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>横纵项目台账 — 科研项目进度 · 节点 · 经费管理</title>
+<meta name="description" content="个人用横纵向科研项目管理台账：进度、节点、经费、角色、交付物">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F3F5F8'/%3E%3Crect x='4' y='7' width='24' height='1' fill='%23000'/%3E%3Crect x='4' y='15' width='24' height='1' fill='%23000'/%3E%3Crect x='4' y='23' width='24' height='1' fill='%23000'/%3E%3Crect x='4' y='7' width='6' height='8' fill='%231E5F8C'/%3E%3Crect x='4' y='16' width='12' height='7' fill='%23000'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════ 提醒条 ══════════ -->
+<div class="scroll-prog" id="scrollProg" aria-hidden="true"></div>
+<div class="alert" id="alertBar" style="display:none">
+  <div class="wrap"><span id="alertText"></span><button data-act="dismiss-alert" aria-label="关闭">×</button></div>
+</div>
+
+<!-- ══════════ 打印页眉（仅打印时显示）══════════ -->
+<div class="print-only print-head" id="printHead"></div>
+
+<!-- ══════════ 导航 ══════════ -->
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#" data-act="view" data-view="dash">PROJECT LEDGER<span>横纵项目台账</span></a>
+    <div class="nav-links">
+      <a href="#" data-act="view" data-view="dash" class="on">总览</a>
+      <a href="#" data-act="view" data-view="vertical">纵向项目</a>
+      <a href="#" data-act="view" data-view="horizontal">横向项目</a>
+      <a href="#" data-act="view" data-view="nodes">节点日历</a>
+      <a href="#" data-act="view" data-view="finance">经费台账</a>
+      <a href="#" data-act="view" data-view="outputs">成果关联</a>
+      <a href="#" data-act="view" data-view="report">汇报导出</a>
+    </div>
+    <div class="nav-right">
+      <button class="btn btn-ghost btn-sm" data-act="export">导出</button>
+      <button class="btn btn-ghost btn-sm" data-act="import">导入</button>
+      <button class="burger" data-act="burger" aria-label="菜单">☰</button>
+    </div>
+  </div>
+</nav>
+<div class="drawer" id="drawer">
+  <a href="#" data-act="view" data-view="dash">总览</a>
+  <a href="#" data-act="view" data-view="vertical">纵向项目</a>
+  <a href="#" data-act="view" data-view="horizontal">横向项目</a>
+  <a href="#" data-act="view" data-view="nodes">节点日历</a>
+  <a href="#" data-act="view" data-view="finance">经费台账</a>
+  <a href="#" data-act="view" data-view="outputs">成果关联</a>
+  <a href="#" data-act="view" data-view="report">汇报导出</a>
+</div>
+<input type="file" id="fileIn" accept="application/json,.json" style="display:none" data-act="import-file">
+
+<!-- ══════════ Hero（仅总览）══════════ -->
+<header class="hero view-hero on" id="top" data-view="dash">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-in">
+    <h1>PROJECT LEDGER</h1>
+    <div class="sub">横纵项目台账 — 进度 · 节点 · 经费 · 角色 · 交付物</div>
+    <div class="meta">LOCAL-FIRST · 数据仅存于本机浏览器 · 公开源码只含打星演示数据 · 无任何外链与云同步</div>
+  </div>
+</header>
+
+<!-- ══════════ 01 总览 ══════════ -->
+<section id="dash" class="view on" data-view="dash">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">01</span>
+      <h2>总览</h2>
+      <span class="en">OVERVIEW</span>
+      <span class="grow"></span>
+    </div>
+    <div class="composer" id="composer">
+      <label class="composer-label">快速录入</label>
+      <select id="qcType" aria-label="类型">
+        <option value="vertical">纵向项目</option>
+        <option value="horizontal" selected>横向项目</option>
+      </select>
+      <input id="qcTitle" placeholder="项目名称（回车录入）" maxlength="120">
+      <input id="qcDue" type="date" title="可选截止日" style="max-width:150px">
+      <button class="btn btn-primary btn-sm" data-act="quick-add">录入</button>
+    </div>
+    <div class="stats" id="stats"></div>
+
+    <div class="panel-t" style="margin-top:28px">在办清单 <span class="en">IN PROGRESS</span> <span class="caption">按紧急度排序</span></div>
+    <div id="wipList"></div>
+
+    <div class="cols" style="margin-top:28px">
+      <div>
+        <div class="panel-t">近期节点 · 倒计时</div>
+        <div id="deadlines"></div>
+        <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" data-act="deadline-new">＋ 添加节点</button>
+          <button class="btn btn-ghost btn-sm" data-act="notify">开启桌面提醒</button>
+        </div>
+      </div>
+      <div>
+        <div class="panel-t">最近动态 <span class="caption">（8 条）</span></div>
+        <div id="activity"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 02 纵向项目 ══════════ -->
+<section id="vertical" class="view" data-view="vertical">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">02</span><h2>纵向项目</h2><span class="en">VERTICAL / FUNDED RESEARCH</span>
+      <span class="grow"></span>
+      <button class="btn btn-primary btn-sm" data-act="edit-new" data-type="vertical">＋ 新建</button>
+    </div>
+    <div class="list" id="list-vertical"></div>
+  </div>
+</section>
+
+<!-- ══════════ 03 横向项目 ══════════ -->
+<section id="horizontal" class="view" data-view="horizontal">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">03</span><h2>横向项目</h2><span class="en">HORIZONTAL / CONTRACT RESEARCH</span>
+      <span class="grow"></span>
+      <button class="btn btn-primary btn-sm" data-act="edit-new" data-type="horizontal">＋ 新建</button>
+    </div>
+    <div class="list" id="list-horizontal"></div>
+  </div>
+</section>
+
+<!-- ══════════ 04 节点日历 ══════════ -->
+<section id="nodes" class="view" data-view="nodes">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">04</span><h2>节点日历</h2><span class="en">MILESTONES &amp; DEADLINES</span>
+      <span class="grow"></span>
+      <button class="btn btn-primary btn-sm" data-act="deadline-new">＋ 添加节点</button>
+    </div>
+    <div class="filterbar no-print">
+      <label>筛选</label>
+      <div class="seg" id="segNodes">
+        <button class="on" data-nf="all">全部</button>
+        <button data-nf="open">未完成</button>
+        <button data-nf="soon">14 天内</button>
+        <button data-nf="over">已过期</button>
+      </div>
+      <span style="flex:1"></span>
+      <button class="btn btn-ghost btn-sm" data-act="notify">开启桌面提醒</button>
+      <button class="btn btn-ghost btn-sm" data-act="print">打印</button>
+    </div>
+    <div id="nodeList"></div>
+  </div>
+</section>
+
+<!-- ══════════ 05 经费台账 ══════════ -->
+<section id="finance" class="view" data-view="finance">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">05</span><h2>经费台账</h2><span class="en">BUDGET LEDGER</span>
+      <span class="grow"></span>
+    </div>
+    <div class="filterbar no-print">
+      <label>范围</label>
+      <div class="seg" id="segFin">
+        <button class="on" data-ff="all">全部</button>
+        <button data-ff="vertical">纵向</button>
+        <button data-ff="horizontal">横向</button>
+        <button data-ff="active">仅在研</button>
+      </div>
+      <label>视图</label>
+      <div class="seg" id="segFinView">
+        <button class="on" data-fv="sum">汇总</button>
+        <button data-fv="flow">流水</button>
+      </div>
+      <span style="flex:1"></span>
+      <button class="btn btn-ghost btn-sm" data-act="print">打印</button>
+    </div>
+    <div class="fin-wrap">
+      <table class="fin-tbl" id="finTbl"></table>
+    </div>
+    <p style="font-size:13px;color:var(--t-5);margin-top:16px">
+      结余 = 合同额 / 批文经费 − 已支出；到账率 = 已到账 ÷ 合同额；执行率 = 已支出 ÷ 合同额（在研项目低于 60% 标橙预警）。
+      金额仅保存在本机浏览器，导出的 JSON 请自行妥善保管。
+    </p>
+  </div>
+</section>
+
+<!-- ══════════ 06 成果关联 ══════════ -->
+<section id="outputs" class="view" data-view="outputs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">06</span><h2>成果关联</h2><span class="en">OUTPUTS &amp; LINKS</span>
+      <span class="grow"></span>
+      <button class="btn btn-primary btn-sm" data-act="output-new">＋ 登记成果</button>
+    </div>
+    <div class="filterbar no-print">
+      <label>类型</label>
+      <div class="seg" id="segOut">
+        <button class="on" data-of="all">全部</button>
+        <button data-of="论文">论文</button>
+        <button data-of="专利">专利</button>
+        <button data-of="软著">软著</button>
+        <button data-of="报告">报告</button>
+        <button data-of="其他">其他</button>
+      </div>
+      <span style="flex:1"></span>
+      <span class="caption" id="outStat" style="font-size:13px;color:var(--t-5)"></span>
+    </div>
+    <div class="list" id="outList"></div>
+  </div>
+</section>
+
+<!-- ══════════ 07 汇报导出 ══════════ -->
+<section id="report" class="view" data-view="report">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">07</span><h2>汇报导出</h2><span class="en">REPORT EXPORT</span>
+      <span class="grow"></span>
+    </div>
+    <div class="filterbar no-print">
+      <label>格式</label>
+      <div class="seg" id="segFmt">
+        <button class="on" data-rf="brief">项目简报</button>
+        <button data-rf="checklist">结题材料清单</button>
+        <button data-rf="monthly">月报素材</button>
+        <button data-rf="cv">项目履历</button>
+        <button data-rf="workload">年度工作量</button>
+        <button data-rf="lines">研究主线</button>
+      </div>
+      <label>范围</label>
+      <div class="seg" id="segScope">
+        <button class="on" data-rs="all">全部</button>
+        <button data-rs="active">在研</button>
+        <button data-rs="done">已结项</button>
+      </div>
+      <label>年度</label>
+      <div class="seg" id="segYear">
+        <button class="on" data-ry="this">本年度</button>
+        <button data-ry="5y">近五年</button>
+        <button data-ry="all">全部</button>
+      </div>
+      <label>项目</label>
+      <select id="reportProject" style="width:auto;min-width:160px;padding:8px 30px 8px 12px;font-size:14px;border-color:var(--line-2)"><option value="">全部项目</option></select>
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+        <input type="checkbox" id="repOutDetail" checked style="width:auto">含成果明细
+      </label>
+      <span style="flex:1"></span>
+      <button class="btn btn-primary btn-sm" data-act="copy-report">复制</button>
+      <button class="btn btn-ghost btn-sm" data-act="download-report">下载 .txt</button>
+      <button class="btn btn-ghost btn-sm" data-act="print">打印</button>
+    </div>
+    <div class="export-out" id="reportOut"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">PROJECT LEDGER</div>
+    <p>横纵项目台账 · 本页供个人使用，请勿外传链接<br>
+       你录入的真实项目名称、合同号、金额、单位只保存在本机浏览器 localStorage，
+       不会写入网页源码、也不会上传到任何服务器。建议定期「导出」备份，换设备用「导入」恢复。<br>
+       公开源码只含虚构打星演示数据；请勿在共用电脑上录入真实内容。</p>
+  </div>
+</footer>
+
+<!-- ══════════ 弹窗 ══════════ -->
+<div class="mask" id="mask">
+  <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
