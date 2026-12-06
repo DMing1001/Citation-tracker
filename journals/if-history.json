@@ -1,0 +1,264 @@
+{
+  "journal-of-hydrology": {
+    "url": "https://www.ablesci.com/journal/detail?id=rwXE1p",
+    "issn": "0022-1694",
+    "latest": "7.3",
+    "years": {
+      "2018": "3.727",
+      "2019": "4.405",
+      "2020": "4.500",
+      "2021": "5.722",
+      "2022": "6.708",
+      "2023": "6.4",
+      "2024": "5.9",
+      "2025": "6.3"
+    }
+  },
+  "catena": {
+    "url": "https://www.ablesci.com/journal/detail?id=05VJj5",
+    "issn": "0341-8162",
+    "latest": "6.6",
+    "years": {
+      "2018": "3.256",
+      "2019": "3.851",
+      "2020": "4.333",
+      "2021": "5.198",
+      "2022": "6.367",
+      "2023": "6.2",
+      "2024": "5.4",
+      "2025": "5.7"
+    }
+  },
+  "water-research": {
+    "url": "https://www.ablesci.com/journal/detail?id=rRg9Lp",
+    "issn": "0043-1354",
+    "latest": "12.8",
+    "years": {
+      "2018": "7.051",
+      "2019": "7.913",
+      "2020": "9.130",
+      "2021": "11.236",
+      "2022": "13.4",
+      "2023": "12.8",
+      "2024": "11.4",
+      "2025": "12.4"
+    }
+  },
+  "environmental-modelling-software": {
+    "url": "https://www.ablesci.com/journal/detail?id=DMq9gD",
+    "issn": "1364-8152",
+    "latest": "5.2",
+    "years": {
+      "2018": "4.177",
+      "2019": "4.552",
+      "2020": "4.807",
+      "2021": "5.288",
+      "2022": "5.471",
+      "2023": "4.9",
+      "2024": "4.8",
+      "2025": "4.6"
+    }
+  },
+  "agricultural-water-management": {
+    "url": "https://www.ablesci.com/journal/detail?id=ypn63p",
+    "issn": "0378-3774",
+    "latest": "7.8",
+    "years": {
+      "2018": "3.182",
+      "2019": "3.542",
+      "2020": "4.021",
+      "2021": "4.516",
+      "2022": "6.611",
+      "2023": "6.7",
+      "2024": "5.9",
+      "2025": "6.5"
+    }
+  },
+  "international-soil-and-water-conservation-research": {
+    "url": "https://www.ablesci.com/journal/detail?id=5El6Zp",
+    "issn": "2095-6339",
+    "latest": "8.3",
+    "years": {
+      "2020": "3.770",
+      "2021": "6.027",
+      "2022": "7.481",
+      "2023": "6.4",
+      "2024": "7.3",
+      "2025": "7.3"
+    }
+  },
+  "international-journal-of-sediment-research": {
+    "url": "https://www.ablesci.com/journal/detail?id=5gb3Jp",
+    "issn": "1001-6279",
+    "latest": "3.4",
+    "years": {
+      "2018": "1.659",
+      "2019": "1.97",
+      "2020": "2.577",
+      "2021": "2.902",
+      "2022": "3.259",
+      "2023": "3.6",
+      "2024": "3.5",
+      "2025": "3.7"
+    }
+  },
+  "journal-of-environmental-management": {
+    "url": "https://www.ablesci.com/journal/detail?id=5gbjOp",
+    "issn": "0301-4797",
+    "latest": "9.2",
+    "years": {
+      "2019": "4.005",
+      "2020": "4.865",
+      "2021": "5.647",
+      "2022": "6.789",
+      "2023": "8.91",
+      "2024": "8.7",
+      "2025": "8.4"
+    }
+  },
+  "water-resources-management": {
+    "url": "https://www.ablesci.com/journal/detail?id=5NbXq5",
+    "issn": "0920-4741",
+    "latest": "5.7",
+    "years": {
+      "2018": "2.644",
+      "2019": "2.987",
+      "2020": "2.924",
+      "2021": "3.517",
+      "2022": "4.426",
+      "2023": "4.3",
+      "2024": "3.9",
+      "2025": "4.7"
+    }
+  },
+  "journal-of-cleaner-production": {
+    "url": "https://www.ablesci.com/journal/detail?id=5dk0Ap",
+    "issn": "0959-6526",
+    "latest": "10.7",
+    "years": {
+      "2019": "5.651",
+      "2020": "6.395",
+      "2021": "7.246",
+      "2022": "9.297",
+      "2023": "11.072",
+      "2024": "11.1",
+      "2025": "9.7"
+    }
+  },
+  "land-degradation-development": {
+    "url": "https://www.ablesci.com/journal/detail?id=r0wd1D",
+    "issn": "1085-3278",
+    "latest": "4.0",
+    "years": {
+      "2018": "7.27",
+      "2019": "4.275",
+      "2020": "3.775",
+      "2021": "4.977",
+      "2022": "4.377",
+      "2023": "4.7",
+      "2024": "3.6",
+      "2025": "3.7"
+    }
+  },
+  "hydrology-and-earth-system-sciences": {
+    "url": "https://www.ablesci.com/journal/detail?id=DXR7Jp",
+    "issn": "1027-5606",
+    "latest": "7.0",
+    "years": {
+      "2018": "4.256",
+      "2019": "4.936",
+      "2020": "5.153",
+      "2021": "5.748",
+      "2022": "6.617",
+      "2023": "6.3",
+      "2024": "5.7",
+      "2025": "5.8"
+    }
+  },
+  "journal-of-hydrodynamics": {
+    "url": "https://www.ablesci.com/journal/detail?id=5dkyLp",
+    "issn": "1001-6058",
+    "latest": "4.0",
+    "years": {
+      "2018": "1.563",
+      "2019": "1.855",
+      "2020": "2.265",
+      "2021": "2.59",
+      "2022": "2.983",
+      "2023": "2.5",
+      "2024": "3.4",
+      "2025": "3.5"
+    }
+  },
+  "hydrological-processes": {
+    "url": "https://www.ablesci.com/journal/detail?id=pe9Jwp",
+    "issn": "0885-6087",
+    "latest": "3.1",
+    "years": {
+      "2018": "3.181",
+      "2019": "3.189",
+      "2020": "3.256",
+      "2021": "3.565",
+      "2022": "3.784",
+      "2023": "3.2",
+      "2024": "2.8",
+      "2025": "2.9"
+    }
+  },
+  "journal-of-flood-risk-management": {
+    "url": "https://www.ablesci.com/journal/detail?id=5gEqJr",
+    "issn": "1753-318X",
+    "latest": "3.7",
+    "years": {
+      "2019": "2.483",
+      "2020": "3.24",
+      "2021": "3.066",
+      "2022": "3.884",
+      "2023": "4.005",
+      "2024": "4.1",
+      "2025": "3.5"
+    }
+  },
+  "journal-of-hydraulic-engineering": {
+    "url": "https://www.ablesci.com/journal/detail?id=pWEZND",
+    "issn": "0733-9429",
+    "latest": "2.7",
+    "years": {
+      "2020": "2.08",
+      "2021": "2.206",
+      "2022": "2.817",
+      "2023": "2.4",
+      "2024": "2.1",
+      "2025": "2.8"
+    }
+  },
+  "geomorphology": {
+    "url": "https://www.ablesci.com/journal/detail?id=rvRbgr",
+    "issn": "0169-555X",
+    "latest": "3.2",
+    "years": {
+      "2018": "3.308",
+      "2019": "3.681",
+      "2020": "3.819",
+      "2021": "4.139",
+      "2022": "4.406",
+      "2023": "3.9",
+      "2024": "3.1",
+      "2025": "3.3"
+    }
+  },
+  "earth-science-informatics": {
+    "url": "https://www.ablesci.com/journal/detail?id=pob8Vr",
+    "issn": "1865-0473",
+    "latest": "4.2",
+    "years": {
+      "2019": "1.628",
+      "2020": "1.525",
+      "2021": "1.450",
+      "2022": "2.878",
+      "2023": "2.705",
+      "2024": "2.8",
+      "2025": "2.7"
+    }
+  }
+}

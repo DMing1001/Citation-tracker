@@ -5,24 +5,24 @@
   if (!slug || slug === 'index.html' || slug === 'journals') return;
 
   var META = {
-    'journal-of-hydrology': { name: 'Journal of Hydrology', icon: '🌊', if: '6.4', partition: 'Q1' },
-    'catena': { name: 'CATENA', icon: '🏔️', if: '5.4', partition: 'Q1' },
+    'journal-of-hydrology': { name: 'Journal of Hydrology', icon: '🌊', if: '7.3', partition: 'Q1' },
+    'catena': { name: 'CATENA', icon: '🏔️', if: '6.6', partition: 'Q1' },
     'water-research': { name: 'Water Research', icon: '💧', if: '12.8', partition: 'Q1' },
-    'environmental-modelling-software': { name: 'Environmental Modelling & Software', icon: '🌿', if: '5.5', partition: 'Q1' },
-    'agricultural-water-management': { name: 'Agricultural Water Management', icon: '🌾', if: '6.6', partition: 'Q1' },
-    'international-soil-and-water-conservation-research': { name: 'ISWCR', icon: '🌱', if: '7.3', partition: 'Q1' },
-    'international-journal-of-sediment-research': { name: 'Int. J. Sediment Research', icon: '🏔️', if: '3.8', partition: 'Q2' },
-    'journal-of-environmental-management': { name: 'J. Environmental Management', icon: '🌿', if: '8.0', partition: 'Q1' },
+    'environmental-modelling-software': { name: 'Environmental Modelling & Software', icon: '🌿', if: '5.2', partition: 'Q1' },
+    'agricultural-water-management': { name: 'Agricultural Water Management', icon: '🌾', if: '7.8', partition: 'Q1' },
+    'international-soil-and-water-conservation-research': { name: 'ISWCR', icon: '🌱', if: '8.3', partition: 'Q1' },
+    'international-journal-of-sediment-research': { name: 'Int. J. Sediment Research', icon: '🏔️', if: '3.4', partition: 'Q2' },
+    'journal-of-environmental-management': { name: 'J. Environmental Management', icon: '🌿', if: '9.2', partition: 'Q1' },
     'water-resources-management': { name: 'Water Resources Management', icon: '💧', if: '5.7', partition: 'Q1' },
-    'journal-of-cleaner-production': { name: 'J. Cleaner Production', icon: '♻️', if: '9.8', partition: 'Q1' },
+    'journal-of-cleaner-production': { name: 'J. Cleaner Production', icon: '♻️', if: '10.7', partition: 'Q1' },
     'land-degradation-development': { name: 'Land Degradation & Dev.', icon: '🏜️', if: '4.0', partition: 'Q2' },
-    'hydrology-and-earth-system-sciences': { name: 'HESS', icon: '🌊', if: '5.8', partition: 'Q1' },
+    'hydrology-and-earth-system-sciences': { name: 'HESS', icon: '🌊', if: '7.0', partition: 'Q1' },
     'journal-of-hydrodynamics': { name: 'J. Hydrodynamics', icon: '💧', if: '4.0', partition: 'Q1' },
     'earth-science-informatics': { name: 'Earth Science Informatics', icon: '🛰️', if: '4.2', partition: 'Q1' },
     'hydrological-processes': { name: 'Hydrological Processes', icon: '💧', if: '3.1', partition: 'Q1' },
     'journal-of-flood-risk-management': { name: 'J. Flood Risk Management', icon: '🌊', if: '3.7', partition: 'Q2' },
-    'journal-of-hydraulic-engineering': { name: 'J. Hydraulic Engineering', icon: '⚙️', if: '2.5', partition: 'Q2' },
-    'geomorphology': { name: 'Geomorphology', icon: '🏔️', if: '3.8', partition: 'Q1' }
+    'journal-of-hydraulic-engineering': { name: 'J. Hydraulic Engineering', icon: '⚙️', if: '2.7', partition: 'Q2' },
+    'geomorphology': { name: 'Geomorphology', icon: '🏔️', if: '3.2', partition: 'Q1' }
   };
 
   var RELATED = {
