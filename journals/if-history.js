@@ -28,23 +28,25 @@
     var d = pts.map(function(p,i){ return (i? 'L':'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
     var area = d + ' L' + X(n-1).toFixed(1) + ' ' + (PT+ih).toFixed(1) + ' L' + X(0).toFixed(1) + ' ' + (PT+ih).toFixed(1) + ' Z';
     var grid = '';
-    for (var g=0; g<=3; g++){
-      var yy = PT + ih * g / 3;
+    for (var g=0; g<=4; g++){
+      var yy = PT + ih * g / 4;
+      var val = hi - (hi - lo) * g / 4;
+      var lab = fmt(val);
       grid += '<line x1="'+PL+'" y1="'+yy.toFixed(1)+'" x2="'+(W-PR)+'" y2="'+yy.toFixed(1)+'" stroke="rgba(148,163,184,.25)" stroke-width="1"/>';
+      grid += '<text x="'+(PL-8)+'" y="'+(yy+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="#94a3b8">'+lab+'</text>';
     }
     var labels = keys.map(function(y,i){
       return '<text x="'+X(i).toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" font-size="11" fill="#94a3b8">'+y+'</text>';
     }).join('');
     var dots = keys.map(function(y,i){
-      return '<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(years[y]).toFixed(1)+'" r="3.5" fill="'+stroke+'" stroke="#fff" stroke-width="1.5"><title>'+y+': '+fmt(years[y])+'</title></circle>';
+      return '<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(years[y]).toFixed(1)+'" r="3.5" fill="'+stroke+'" stroke="#fff" stroke-width="1.5"><title>'+y+': '+fmt(years[y])+'</title></circle>' +
+        '<text x="'+X(i).toFixed(1)+'" y="'+(Y(years[y])-10).toFixed(1)+'" text-anchor="middle" font-size="10" font-weight="600" fill="'+stroke+'">'+fmt(years[y])+'</text>';
     }).join('');
-    var last = keys[n-1];
-    var lastLabel = '<text x="'+(X(n-1)-8).toFixed(1)+'" y="'+(Y(years[last])-12).toFixed(1)+'" text-anchor="end" font-size="13" font-weight="700" fill="'+stroke+'">'+fmt(years[last])+'</text>';
     return '<svg viewBox="0 0 '+W+' '+H+'" class="if-svg" preserveAspectRatio="xMidYMid meet">' +
       grid +
       '<path d="'+area+'" fill="'+fill+'"/>' +
       '<path d="'+d+'" fill="none" stroke="'+stroke+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
-      dots + lastLabel + labels +
+      dots + labels +
     '</svg>';
   }
 
