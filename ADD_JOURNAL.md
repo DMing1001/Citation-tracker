@@ -56,6 +56,15 @@
 6. **按「封面下载」节**拉官方封面 → `journals/covers/<slug>.jpg`，并在 `coverSrc()` / `covers.js` 登记
 7. 列表页打开确认筛选、对比、封面、详情跳转
 
+
+## 影响因子来源（2026-12-06）
+
+- **首选**：科研通 https://www.ablesci.com/journal （按 ISSN 搜索 → 详情页有历年 IF）
+- 表头写明「2026年影响因子、WOS分区已更新」时，以该站 2026 IF 为准
+- 抓取后写入 `journals/if-history.js`（历年柱状图）与 `index.html` 的 `stats.if`
+- 官网 Springer Metrics 可交叉核对；Elsevier 常被反爬时以科研通为准
+- 新增刊后需同步：列表 IF、related.js META、if-history.js 数据
+
 ## 封面下载（2026-09-11 已验证，后续加刊照此）
 
 **原则**：不要硬打 ScienceDirect / ASCE 主站（Cloudflare 人机验证）。优先走出版社**静态封面 CDN**。
